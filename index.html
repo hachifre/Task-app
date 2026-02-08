@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>すべきことリスト</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- ===== Page Header ===== -->
+  <header class="app-header">
+    <div class="container">
+      <h1 class="app-header__title">すべきことリスト</h1>
+      <p class="app-header__subtitle">タスクを管理して効率的に仕事を進めましょう</p>
+    </div>
+  </header>
+
+  <!-- ===== Main ===== -->
+  <main class="app-main">
+    <div class="container">
+      <!-- ===== Task Input ===== -->
+      <form class="task-input" id="taskForm">
+        <!-- ラベルは視覚的に隠す（a11yのため残す） -->
+        <label class="sr-only" for="taskText">新しいタスク</label>
+        <input
+          id="taskText"
+          class="task-input__field"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          placeholder="新しいタスクを入力..."
+        />
+        <button class="task-input__button" type="submit">
+          <span class="task-input__buttonIcon" aria-hidden="true">＋</span>
+          <span>追加</span>
+        </button>
+      </form>
+
+      <!-- ===== Task List ===== -->
+      <section class="task-section" aria-labelledby="taskSectionTitle">
+        <h2 id="taskSectionTitle" class="sr-only">タスク一覧</h2>
+        <div class="task-grid" id="taskGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="./main.js"></script>
+</body>
+</html>

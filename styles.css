@@ -1,0 +1,420 @@
+/* =========================================
+   Base
+========================================= */
+:root{
+  --bg1: #eff6ff;
+  --bg2: #e9f2ff;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --shadow: 0 8px 20px rgba(15, 23, 42, .06);
+  --shadow2: 0 2px 6px rgba(15, 23, 42, .05);
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+
+  --container: 1200px;
+  --gap: 22px;
+
+  --focus: 0 0 0 3px rgba(37, 99, 235, .25);
+}
+
+*{ box-sizing: border-box; }
+html,body{ height: 100%; }
+body{
+  margin: 0;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 55%, #f7fbff 100%);
+}
+
+.container{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.sr-only{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+:focus-visible{
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* =========================================
+   Header
+========================================= */
+.app-header{
+  padding: 44px 0 18px;
+}
+.app-header__title{
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: .02em;
+}
+.app-header__subtitle{
+  margin: 10px 0 0;
+  font-size: 18px;
+  color: #334155;
+}
+
+/* =========================================
+   Main
+========================================= */
+.app-main{
+  padding: 18px 0 44px;
+}
+
+/* =========================================
+   Task Input
+========================================= */
+.task-input{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  margin: 18px 0 26px;
+}
+
+.task-input__field{
+  height: 54px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(229,231,235,.9);
+  background: rgba(255,255,255,.85);
+  box-shadow: var(--shadow2);
+  font-size: 16px;
+}
+
+.task-input__field::placeholder{
+  color: #9ca3af;
+}
+
+.task-input__button{
+  height: 54px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: #0b1220;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow2);
+}
+
+.task-input__button:hover{ filter: brightness(1.05); }
+.task-input__button:active{ transform: translateY(1px); }
+
+.task-input__buttonIcon{
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.12);
+  font-weight: 700;
+}
+
+/* =========================================
+   Task Grid / Cards
+========================================= */
+.task-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.task-card{
+  background: var(--card);
+  border: 1px solid rgba(229,231,235,.9);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 22px 22px 18px;
+  min-height: 160px;
+}
+
+/* ★修正ポイント
+   - 通常時はカーソルを変えない（現状維持）
+   - ドラッグ中（左クリック押しながら）だけ grabbing（手のひら） */
+.task-card[draggable="true"]{
+  cursor: auto; /* ← ここが重要：通常時は変えない */
+}
+.task-card.is-dragging{
+  opacity: .65;
+  cursor: grabbing; /* ← ドラッグ中だけ手のひら */
+}
+.task-card.is-drop-target{
+  outline: 3px solid rgba(59,130,246,.25);
+  outline-offset: 4px;
+}
+
+.task-card__header{
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.task-card__headRight{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-card__titleRow{
+  flex: 1;
+  min-width: 0;
+}
+
+.task-card__title{
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.task-card.is-completed .task-card__title{
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+/* =========================================
+   Checkbox (custom)
+========================================= */
+.task-check{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task-check__input{
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.task-check__label{
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.task-check__label::before{
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 2px solid #cbd5e1;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgba(15,23,42,.02),
+    0 1px 0 rgba(15,23,42,.03);
+  display: inline-block;
+}
+
+.task-check__input:checked + .task-check__label::before{
+  border-color: #16a34a;
+  background-color: #16a34a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 72%;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -2px 0 rgba(0,0,0,.08),
+    0 1px 0 rgba(15,23,42,.06);
+}
+
+.task-check__input:focus-visible + .task-check__label::before{
+  box-shadow: var(--focus), inset 0 0 0 1px rgba(15,23,42,.02);
+}
+
+/* =========================================
+   Subtasks
+========================================= */
+.subtasks{
+  margin: 18px 0 0 40px;
+  padding: 0 0 0 18px;
+  border-left: 3px solid #e5e7eb;
+}
+
+.subtask-item{
+  margin: 10px 0;
+}
+
+/* 左（チェック+名前） / 右（chevron+編集+削除） */
+.subtask-row{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.subtask-left{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.subtask-titleBtn{
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #334155;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.subtask-titleBtn:hover{ background: rgba(15,23,42,.04); }
+.subtask-titleBtn:active{ transform: translateY(1px); }
+
+/* ★修正ポイント（サブタスク）
+   - 通常時はカーソルを変えない（現状維持）
+   - ドラッグ中だけ grabbing（手のひら） */
+.subtask-titleBtn[draggable="true"]{
+  cursor: pointer; /* ← クリック編集の既存挙動を優先（見た目そのまま） */
+}
+.subtask-item.is-dragging .subtask-titleBtn{
+  cursor: grabbing; /* ← ドラッグ中だけ手のひら */
+}
+
+.subtask-item.is-dragging{ opacity: .65; }
+.subtask-item.is-drop-target{ outline: 3px solid rgba(59,130,246,.18); outline-offset: 4px; }
+
+.subtask-item.is-completed .subtask-titleBtn{
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+/* =========================================
+   Detail panel (auto-save)
+========================================= */
+.subtask-detailPanel{
+  margin-left: 42px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(229,231,235,.9);
+  background: rgba(248,250,252,.9);
+}
+
+.detail-editor__label{
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.detail-editor__textarea{
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  border-radius: 12px;
+  border: 1px solid rgba(229,231,235,.95);
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #334155;
+  background: #fff;
+}
+
+/* =========================================
+   Icon Buttons
+========================================= */
+.subtask-actions{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.icon-btn{
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  color: #64748b;
+}
+
+.icon-btn:hover{ background: rgba(15,23,42,.06); }
+.icon-btn:active{ transform: translateY(1px); }
+
+.icon-btn svg{
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.task-card__actions{
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   Add Subtask button
+========================================= */
+.add-subtask{
+  margin-top: 14px;
+  margin-left: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  padding: 8px 6px;
+  border-radius: 10px;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.add-subtask:hover{ background: rgba(15,23,42,.04); }
+
+.add-subtask__plus{
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* =========================================
+   Responsive
+========================================= */
+@media (max-width: 767px){
+  .app-header{ padding: 34px 0 10px; }
+  .app-header__title{ font-size: 32px; }
+  .app-header__subtitle{ font-size: 16px; }
+
+  .container{ padding: 0 16px; }
+
+  .task-input{ grid-template-columns: 1fr; }
+
+  .task-grid{ grid-template-columns: 1fr; }
+}
